@@ -41,8 +41,8 @@ adb shell pm grant com.quest.refreshrate android.permission.POST_NOTIFICATIONS
 ### 2. One-Time Wireless Debugging Pairing (Standalone on Quest)
 
 1. On your Quest, open **App Library → Unknown Sources → Quest Refresh Rate**.
-2. Tap **Unlock Dev Options (Open About Device)** to open native Android **About device**, scroll to the bottom, and tap **Build number** 7 times.
-3. Return to the app and tap **Open Android Developer Options** → scroll down to **Wireless debugging** → turn it ON (check **"Always allow on this network"**).
+2. Tap **Open Android Settings (Tap Open)** to open Android Settings' **App Info** page, then tap **Open** to enter full native Android Settings (works on Horizon OS v81+).
+3. Go to **About headset / About phone** → tap **Build number** 7 times, then go to **System → Developer options → Wireless debugging** (tap the text row, not just the toggle) → turn ON (check **"Always allow on this network"**).
 4. Tap **Pair device with pairing code** — the app auto-detects the pairing port via mDNS. Enter the **6-digit pairing code** and tap **Pair Now**.
 
 That's it! From then on, you can switch between **72Hz / 90Hz / 120Hz** anytime without a PC, and your selected refresh rate will be automatically restored after every reboot once Wi-Fi connects.

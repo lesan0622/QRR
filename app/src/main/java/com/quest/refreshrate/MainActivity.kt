@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.hardware.display.DisplayManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -312,26 +313,28 @@ class MainActivity : AppCompatActivity() {
                 "com.android.settings.Settings\$DevelopmentSettingsDashboardActivity"
             )
         )
+        // Horizon OS v81+ proven method: open Android Settings' App Info page,
+        // where tapping "Open" launches the full native Android Settings UI.
+        val settingsAppInfoExplicit = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.parse("package:com.android.settings")
+        ).setPackage("com.android.settings")
+        val settingsAppInfoGeneric = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.parse("package:com.android.settings")
+        )
         val systemIntent = Intent().setComponent(
             ComponentName(
                 "com.android.settings",
                 "com.android.settings.Settings\$SystemDashboardActivity"
             )
         )
-        val aboutDeviceIntent = Intent().setComponent(
-            ComponentName(
-                "com.android.settings",
-                "com.android.settings.Settings\$MyDeviceInfoActivity"
-            )
-        )
 
         val unlocked = isAndroidDevOptionsUnlocked()
         val candidates = if (unlocked) {
-            listOf(devIntent, systemIntent, aboutDeviceIntent)
+            listOf(devIntent, settingsAppInfoExplicit, settingsAppInfoGeneric, systemIntent)
         } else {
-            // Quest Horizon OS keeps Android Developer Options disabled until
-            // 'Build number' is tapped 7 times in native Android About Device.
-            listOf(aboutDeviceIntent, systemIntent)
+            listOf(settingsAppInfoExplicit, settingsAppInfoGeneric, systemIntent)
         }
 
         for (intent in candidates) {

@@ -47,7 +47,7 @@
     <string name="btn_reset_default">System Default (Auto)</string>
     <string name="btn_reapply">Re-Apply Now</string>
     <string name="btn_open_dev_settings">Open Android Developer Options</string>
-    <string name="btn_open_about_device">Unlock Dev Options (Open About Device)</string>
+    <string name="btn_open_about_device">Open Android Settings (Tap Open)</string>
     <string name="btn_connect_test">Enable Wireless ADB &amp; Connect</string>
     <string name="btn_pair">Pair Now</string>
     <string name="btn_copy_cmd">Copy Cmd</string>
@@ -69,8 +69,8 @@
     <string name="setup_step1_todo">Step 1. Grant Boot Auto-Enable Permission (Run Once on PC)</string>
     <string name="setup_step1_done">Step 1. Boot Auto-Enable Permission — Granted ✓</string>
     <string name="setup_step2_title">Step 2. Enable Wireless Debugging &amp; Pair Once (Standalone on Quest)</string>
-    <string name="setup_step2_desc">1) If Android Developer Options are locked, tap the button below to open Android About Device and tap \'Build number\' 7 times.\n2) Tap the button again to open Android Developer Options → Wireless debugging → \'Pair device with pairing code\'.\n3) The port is auto-detected. Enter the 6-digit code and tap Pair Now.</string>
-    <string name="toast_tap_build_number">Scroll to the bottom and tap \'Build number\' 7 times, then return and tap this button again!</string>
+    <string name="setup_step2_desc">1) Tap the button below to open Android Settings App Info, then tap \'Open\'.\n2) Go to About headset → tap \'Build number\' 7 times, then go to System → Developer options → tap \'Wireless debugging\' (text, not toggle) → turn ON (check \'Always allow\') → \'Pair device with pairing code\'.\n3) Enter the 6-digit code here (port is auto-detected) and tap Pair Now.</string>
+    <string name="toast_tap_build_number">Tap \'Open\' on the App Info screen → About headset → tap \'Build number\' 7 times!</string>
     <string name="err_pairing_required_short">Wireless pairing required (not paired yet)</string>
     <string name="hint_pair_port">Pairing Port (Auto-Detected)</string>
     <string name="hint_pair_code">6-Digit Pairing Code</string>
