@@ -44,4 +44,4 @@ $env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
 
 ## 라이선스
 
-[MIT License](LICENSE)
+[GNU General Public License v3.0 (GPL-3.0)](LICENSE)

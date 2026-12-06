@@ -85,4 +85,4 @@ Output APK: `app/build/outputs/apk/debug/app-debug.apk`
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
