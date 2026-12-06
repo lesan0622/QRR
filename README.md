@@ -26,12 +26,14 @@ Supports **English** and **Korean** (follows your headset locale automatically, 
 
 ## Installation & One-Time Setup
 
-### 1. Sideload APK & Grant Boot Permission (PC, Once)
+### 1. Download & Sideload APK + Grant Boot Permission (PC, Once)
+
+Download the latest APK from [GitHub Releases](https://github.com/lesan0622/QRR/releases/latest) (or build from source).
 
 Enable **Developer Mode** on your Meta Quest, connect via USB, and run `install.bat` (Windows) or execute:
 
 ```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r QuestRefreshRate-v1.0.0.apk
 adb shell pm grant com.quest.refreshrate android.permission.WRITE_SECURE_SETTINGS
 adb shell pm grant com.quest.refreshrate android.permission.POST_NOTIFICATIONS
 ```

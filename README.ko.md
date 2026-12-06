@@ -16,11 +16,11 @@ Meta Quest(Quest 2 / Pro / 3 / 3S)에서 **72Hz / 90Hz / 120Hz**를 원터치로
 
 ## 설치 및 초기 1회 설정
 
-### 1) APK 설치 및 재부팅 자동 권한 부여 (PC 1회)
-퀘스트를 USB로 PC에 연결한 뒤 `install.bat`을 실행하거나 아래 명령을 실행하세요:
+### 1) APK 다운로드 설치 및 재부팅 자동 권한 부여 (PC 1회)
+[GitHub Releases](https://github.com/lesan0622/QRR/releases/latest)에서 최신 APK를 다운로드한 뒤, 퀘스트를 USB로 PC에 연결하고 `install.bat`을 실행하거나 아래 명령을 실행하세요:
 
 ```powershell
-adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb install -r QuestRefreshRate-v1.0.0.apk
 adb shell pm grant com.quest.refreshrate android.permission.WRITE_SECURE_SETTINGS
 adb shell pm grant com.quest.refreshrate android.permission.POST_NOTIFICATIONS
 ```

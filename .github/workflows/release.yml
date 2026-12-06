@@ -1,0 +1,88 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest
+
+      - name: Build Release APK
+        run: ./gradlew assembleRelease
+
+      - name: Prepare release artifacts
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          APK_NAME="QuestRefreshRate-${VERSION}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "${APK_NAME}"
+          sha256sum "${APK_NAME}" > "${APK_NAME}.sha256"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          APK_NAME="QuestRefreshRate-${VERSION}.apk"
+          cat << 'EOF' > release_notes.md
+          ## Quest Refresh Rate (QRR) — v1.0.0
+
+          Standalone Meta Quest app to switch between **72Hz / 90Hz / 120Hz** immediately and **automatically re-apply your chosen refresh rate after every reboot**.
+
+          ### Highlights
+          - **One-Tap 72Hz / 90Hz / 120Hz Switching** via on-device local ADB (`setprop debug.oculus.refreshRate`)
+          - **Auto-Apply on Reboot** (`BootReceiver` + `BootApplyService` waits for Wi-Fi, re-enables Wireless ADB with `WRITE_SECURE_SETTINGS`, and restores your saved Hz)
+          - **Live Display Telemetry** showing real-time `Display.refreshRate` and `debug.oculus.refreshRate`
+          - **English & Korean Support** (auto-follows system locale + in-app `EN / 한국어` toggle)
+          - **Built-in Horizon OS v81+ Pairing Wizard** with automatic mDNS pairing port discovery (`_adb-tls-pairing._tcp`)
+
+          ### Quick Install (One-Time PC Setup)
+          ```bash
+          adb install -r QuestRefreshRate-v1.0.0.apk
+          adb shell pm grant com.quest.refreshrate android.permission.WRITE_SECURE_SETTINGS
+          adb shell pm grant com.quest.refreshrate android.permission.POST_NOTIFICATIONS
+          ```
+          Then open **Quest Refresh Rate** on your headset and complete the one-time **Wireless Debugging** pairing in the setup panel.
+
+          ---
+
+          ## 퀘스트 주사율 설정 (QRR) — v1.0.0
+
+          메타 퀘스트에서 **72Hz / 90Hz / 120Hz**를 원터치로 즉시 적용하고, **재부팅 시에도 자동으로 다시 적용**하는 단독 Android 앱입니다.
+
+          ### 주요 기능
+          - **72Hz / 90Hz / 120Hz 즉시 적용** (`setprop debug.oculus.refreshRate`)
+          - **재부팅 후 자동 재적용** (Wi-Fi 연결 대기 → 무선 디버깅 자동 활성화 → 저장된 주사율 재적용)
+          - **실시간 화면 주사율 및 시스템 속성 표시**
+          - **한국어 / English 완벽 지원** (앱 내 `EN / 한국어` 즉시 전환 포함)
+          - **Horizon OS v81+ 호환 무선 디버깅 1회 페어링 도우미** (mDNS 포트 자동 감지)
+          EOF
+
+          gh release create "${VERSION}" \
+            "${APK_NAME}" \
+            "${APK_NAME}.sha256" \
+            --title "Quest Refresh Rate ${VERSION}" \
+            --notes-file release_notes.md
