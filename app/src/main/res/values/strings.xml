@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Quest Refresh Rate</string>
+    <string name="app_subtitle">Meta Quest 72Hz · 90Hz · 120Hz Instant Apply &amp; Auto-Apply on Boot</string>
+    <string name="notification_channel_name">Auto-Apply Refresh Rate on Boot</string>
+    <string name="notification_channel_desc">Automatically re-applies your saved refresh rate when Meta Quest boots up.</string>
+
+    <!-- Header & Status Badges -->
+    <string name="label_live_display">Live Display  </string>
+    <string name="label_hz_placeholder">-- Hz</string>
+    <string name="label_hz_value">%1$d Hz</string>
+    <string name="badge_applied">ACTIVE</string>
+    <string name="status_prop_default">System Property: Default</string>
+    <string name="status_prop_value">System Property: %1$sHz</string>
+    <string name="status_adb_checking">ADB: Checking...</string>
+    <string name="status_adb_mode">ADB: %1$s</string>
+    <string name="status_perm_checking">Boot Perm: Checking</string>
+    <string name="status_perm_granted">Boot Perm: Granted ✓</string>
+    <string name="status_perm_needed">Boot Perm: Needed</string>
+
+    <!-- ADB Connection Modes -->
+    <string name="adb_mode_disconnected">Disconnected</string>
+    <string name="adb_mode_tls">Wireless ADB (TLS)</string>
+    <string name="adb_mode_tcp">Local TCP (5555)</string>
+
+    <!-- Refresh Rate Cards -->
+    <string name="hz_72_desc">Battery Saver · Base</string>
+    <string name="hz_90_desc">Balanced · Smooth</string>
+    <string name="hz_120_desc">Ultra Smooth</string>
+
+    <!-- Actions & Feedback -->
+    <string name="action_idle_hint">Tap 72 / 90 / 120Hz to apply immediately.</string>
+    <string name="label_system_default">System Default (Auto)</string>
+    <string name="label_hz_short">%1$dHz</string>
+    <string name="action_applying">Applying %1$s...</string>
+    <string name="action_applied_success">✓ Applied %1$s immediately (%2$s)</string>
+    <string name="action_connecting_adb">Checking local ADB connection...</string>
+    <string name="action_connected_success">✓ Connected: %1$s. You can now switch 72/90/120Hz immediately.</string>
+    <string name="action_connected_failed">⚠ ADB connection failed (%1$s). Complete Step 2 Wireless Debugging pairing below.</string>
+    <string name="action_pairing_progress">Pairing Wireless Debugging (%1$s:%2$d)...</string>
+    <string name="action_pairing_connecting">Paired! Connecting local ADB...</string>
+    <string name="action_pairing_connected">✓ Wireless Debugging paired &amp; connected! Ready to change refresh rate.</string>
+    <string name="action_pairing_done_manual">✓ Paired! Tap \'Enable Wireless ADB &amp; Connect\' to verify.</string>
+    <string name="action_pairing_failed">⚠ Pairing failed: %1$s</string>
+
+    <!-- Buttons -->
+    <string name="btn_reset_default">System Default (Auto)</string>
+    <string name="btn_reapply">Re-Apply Now</string>
+    <string name="btn_open_dev_settings">Open Developer Options (Wireless ADB)</string>
+    <string name="btn_connect_test">Enable Wireless ADB &amp; Connect</string>
+    <string name="btn_pair">Pair Now</string>
+    <string name="btn_copy_cmd">Copy Cmd</string>
+    <string name="btn_lang_toggle">한국어</string>
+
+    <!-- Switches -->
+    <string name="switch_boot_title">Auto-Apply When Meta Quest Boots</string>
+    <string name="switch_boot_desc">Automatically re-applies your selected refresh rate once Wi-Fi connects after reboot.</string>
+    <string name="switch_boot_off">Auto-apply on reboot is turned off.</string>
+    <string name="switch_boot_on_rate">%1$dHz will be automatically applied after reboot.</string>
+    <string name="switch_boot_on_none">Select 72 / 90 / 120Hz to enable auto-apply on reboot.</string>
+    <string name="switch_wake_title">Force Sleep/Wake Refresh (Quest 2 Compat)</string>
+    <string name="switch_wake_desc">Quest 3 applies immediately with this OFF. Enable only if changes don\'t take effect.</string>
+
+    <!-- One-Time Setup Panel -->
+    <string name="setup_header">One-Time Setup (Wireless Debugging Pairing · Boot Permission)</string>
+    <string name="setup_collapse">Hide ▲</string>
+    <string name="setup_expand">Show ▼</string>
+    <string name="setup_step1_todo">Step 1. Grant Boot Auto-Enable Permission (Run Once on PC)</string>
+    <string name="setup_step1_done">Step 1. Boot Auto-Enable Permission — Granted ✓</string>
+    <string name="setup_step2_title">Step 2. Enable Wireless Debugging &amp; Pair Once (Standalone on Quest)</string>
+    <string name="setup_step2_desc">1) Tap the button below to open Developer Options and turn on Wireless Debugging (check \'Always allow on this network\').\n2) Tap \'Pair device with pairing code\' — the port is auto-detected. Enter the 6-digit code and tap Pair.</string>
+    <string name="hint_pair_port">Pairing Port (Auto-Detected)</string>
+    <string name="hint_pair_code">6-Digit Pairing Code</string>
+    <string name="mdns_waiting">Waiting to auto-detect pairing port via mDNS...</string>
+    <string name="mdns_found">✓ Pairing port detected: %1$s:%2$d</string>
+
+    <!-- Toasts & Validation -->
+    <string name="toast_cmd_copied">ADB permission command copied.</string>
+    <string name="toast_invalid_port">Please enter a valid pairing port number.</string>
+    <string name="toast_invalid_code">Please enter the 6-digit pairing code.</string>
+    <string name="toast_settings_unavailable">Could not open Android Developer Options.</string>
+
+    <!-- Controller Errors -->
+    <string name="err_pairing_rejected">Pairing failed. Please check the port and 6-digit code.</string>
+    <string name="err_adb_connect_generic">Local ADB connection failed</string>
+    <string name="err_cmd_exec_failed">Command execution failed: %1$s</string>
+    <string name="err_unknown">Unknown error</string>
+    <string name="err_empty_value">empty</string>
+    <string name="err_verify_failed">Failed to verify property (current value: \'%1$s\')</string>
+    <string name="err_no_wifi">Wi-Fi is not connected. Connect to Wi-Fi or run \'adb tcpip 5555\' from PC.</string>
+    <string name="err_wireless_disabled">Wireless Debugging is off. Complete the One-Time Setup below to pair or grant permission.</string>
+    <string name="err_needs_pairing">Could not connect to local ADB. Please complete One-Time Wireless Debugging pairing below.</string>
+
+    <!-- Boot Service Notifications & Logs -->
+    <string name="boot_service_start_failed">Failed to start boot auto-apply service: %1$s</string>
+    <string name="boot_notif_preparing">Preparing to apply %1$dHz after boot...</string>
+    <string name="boot_notif_waiting_wifi">Waiting for Wi-Fi... (auto-applying %1$dHz)</string>
+    <string name="boot_notif_applying">Auto-applying %1$dHz... (%2$d/%3$d)</string>
+    <string name="boot_notif_success">✓ Auto-applied %1$dHz</string>
+    <string name="boot_notif_failed">⚠ Failed to auto-apply %1$dHz (open app to check)</string>
+    <string name="boot_status_success">Boot auto-apply complete: %1$dHz (%2$s)</string>
+    <string name="boot_status_failed">Boot auto-apply failed: %1$s</string>
+</resources>
