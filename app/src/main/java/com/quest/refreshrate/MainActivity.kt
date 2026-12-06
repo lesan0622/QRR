@@ -289,22 +289,62 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun openAndroidDeveloperSettings() {
-        val candidates = listOf(
-            Intent().setComponent(
-                ComponentName(
-                    "com.android.settings",
-                    "com.android.settings.Settings\$DevelopmentSettingsDashboardActivity"
-                )
-            ),
-            Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS),
-            Intent(Settings.ACTION_SETTINGS)
+    private fun isAndroidDevOptionsUnlocked(): Boolean {
+        val devSettingOn = try {
+            Settings.Global.getInt(contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
+        } catch (_: Exception) {
+            false
+        }
+        val intent = Intent().setComponent(
+            ComponentName(
+                "com.android.settings",
+                "com.android.settings.Settings\$DevelopmentSettingsDashboardActivity"
+            )
         )
+        val resolvable = packageManager.resolveActivity(intent, 0) != null
+        return devSettingOn || resolvable
+    }
+
+    private fun openAndroidDeveloperSettings() {
+        val devIntent = Intent().setComponent(
+            ComponentName(
+                "com.android.settings",
+                "com.android.settings.Settings\$DevelopmentSettingsDashboardActivity"
+            )
+        )
+        val systemIntent = Intent().setComponent(
+            ComponentName(
+                "com.android.settings",
+                "com.android.settings.Settings\$SystemDashboardActivity"
+            )
+        )
+        val aboutDeviceIntent = Intent().setComponent(
+            ComponentName(
+                "com.android.settings",
+                "com.android.settings.Settings\$MyDeviceInfoActivity"
+            )
+        )
+
+        val unlocked = isAndroidDevOptionsUnlocked()
+        val candidates = if (unlocked) {
+            listOf(devIntent, systemIntent, aboutDeviceIntent)
+        } else {
+            // Quest Horizon OS keeps Android Developer Options disabled until
+            // 'Build number' is tapped 7 times in native Android About Device.
+            listOf(aboutDeviceIntent, systemIntent)
+        }
 
         for (intent in candidates) {
             try {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 startActivity(intent)
+                if (!unlocked) {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.toast_tap_build_number),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
                 return
             } catch (_: Exception) {
             }
@@ -386,6 +426,14 @@ class MainActivity : AppCompatActivity() {
 
         binding.tvStep1Title.text = getString(
             if (hasPerm) R.string.setup_step1_done else R.string.setup_step1_todo
+        )
+
+        binding.btnOpenDevSettings.text = getString(
+            if (isAndroidDevOptionsUnlocked()) {
+                R.string.btn_open_dev_settings
+            } else {
+                R.string.btn_open_about_device
+            }
         )
     }
 

@@ -25,6 +25,7 @@ import java.security.cert.Certificate
 import java.security.cert.CertificateFactory
 import java.security.spec.PKCS8EncodedKeySpec
 import java.util.Date
+import java.util.concurrent.TimeUnit
 
 /**
  * Persistent ADB key & TLS certificate manager so Wireless Debugging pairing
@@ -41,6 +42,8 @@ class QuestAdbConnectionManager private constructor(context: Context) : AbsAdbCo
 
     init {
         api = Build.VERSION.SDK_INT
+        setTimeout(8, TimeUnit.SECONDS)
+        setThrowOnUnauthorised(false)
         val loaded = loadOrCreateIdentity()
         privateKey = loaded.first
         certificate = loaded.second

@@ -11,6 +11,7 @@ import android.util.Log
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import com.quest.refreshrate.R
+import io.github.muntashirakon.adb.AdbPairingRequiredException
 import io.github.muntashirakon.adb.AdbStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -19,6 +20,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.BufferedReader
 import java.io.InputStreamReader
+import java.net.InetSocketAddress
+import java.net.Socket
 import java.nio.charset.StandardCharsets
 
 sealed class ApplyResult {
@@ -152,14 +155,17 @@ class RefreshRateController(private val context: Context) {
 
         val errors = mutableListOf<String>()
 
-        // 1. Try local TCP 5555 fast-path if already listening (works even without Wi-Fi)
-        try {
-            if (manager.connect("127.0.0.1", 5555)) {
-                lastConnectionMode = AdbConnectionMode.TCP_5555
-                return Result.success(AdbConnectionMode.TCP_5555)
+        // 1. Fast check if local TCP 5555 is listening (works even without Wi-Fi)
+        if (isPortOpen("127.0.0.1", 5555, timeoutMs = 300)) {
+            try {
+                if (manager.connect("127.0.0.1", 5555)) {
+                    lastConnectionMode = AdbConnectionMode.TCP_5555
+                    return Result.success(AdbConnectionMode.TCP_5555)
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "TCP 5555 connect failed", e)
+                errors.add("TCP 5555: ${e.message}")
             }
-        } catch (e: Exception) {
-            errors.add("TCP 5555: ${e.message}")
         }
 
         // 2. Try Android 11+ Wireless Debugging TLS (mDNS _adb-tls-connect._tcp)
@@ -171,29 +177,34 @@ class RefreshRateController(private val context: Context) {
 
             if (isWirelessAdbEnabled() || isWifiConnected()) {
                 try {
-                    if (manager.autoConnect(appContext, 6000)) {
+                    if (manager.connectTls(appContext, 5000)) {
                         lastConnectionMode = AdbConnectionMode.TLS_WIRELESS
                         return Result.success(AdbConnectionMode.TLS_WIRELESS)
                     }
+                } catch (e: AdbPairingRequiredException) {
+                    Log.w(TAG, "TLS requires wireless pairing first", e)
+                    errors.add(context.getString(R.string.err_pairing_required_short))
                 } catch (e: Exception) {
+                    Log.w(TAG, "TLS connect failed", e)
                     errors.add("TLS: ${e.message}")
                 }
             }
         }
 
-        // 3. One more retry on TCP 5555 in case adbd restarted
-        try {
-            if (manager.connect("127.0.0.1", 5555)) {
-                lastConnectionMode = AdbConnectionMode.TCP_5555
-                return Result.success(AdbConnectionMode.TCP_5555)
-            }
-        } catch (e: Exception) {
-            errors.add("TCP retry: ${e.message}")
-        }
-
         lastConnectionMode = AdbConnectionMode.DISCONNECTED
         val detail = errors.lastOrNull() ?: context.getString(R.string.err_adb_connect_generic)
         return Result.failure(IllegalStateException(detail))
+    }
+
+    private fun isPortOpen(host: String, port: Int, timeoutMs: Int): Boolean {
+        return try {
+            Socket().use { socket ->
+                socket.connect(InetSocketAddress(host, port), timeoutMs)
+                true
+            }
+        } catch (_: Exception) {
+            false
+        }
     }
 
     /**

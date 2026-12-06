@@ -46,7 +46,8 @@
     <!-- Buttons -->
     <string name="btn_reset_default">시스템 기본값(자동)</string>
     <string name="btn_reapply">지금 다시 적용</string>
-    <string name="btn_open_dev_settings">개발자 옵션(무선 디버깅) 열기</string>
+    <string name="btn_open_dev_settings">안드로이드 개발자 옵션(무선 디버깅) 열기</string>
+    <string name="btn_open_about_device">개발자 옵션 잠금 해제 (기기 정보 열기)</string>
     <string name="btn_connect_test">무선 디버깅 켜기 &amp; 연결</string>
     <string name="btn_pair">페어링 실행</string>
     <string name="btn_copy_cmd">명령어 복사</string>
@@ -68,7 +69,9 @@
     <string name="setup_step1_todo">1단계. 재부팅 후 자동 무선 디버깅 권한 (PC 1회 실행)</string>
     <string name="setup_step1_done">1단계. 재부팅 후 자동 무선 디버깅 권한 — 완료 ✓</string>
     <string name="setup_step2_title">2단계. 무선 디버깅 켜기 및 1회 페어링 (퀘스트 단독 실행)</string>
-    <string name="setup_step2_desc">① 아래 버튼으로 개발자 옵션을 열고 \'무선 디버깅\'을 켜세요 (이 네트워크에서 항상 허용 체크).\n② \'페어링 코드로 기기 페어링\'을 누르면 포트가 자동 감지됩니다. 6자리 코드를 입력해 페어링하세요.</string>
+    <string name="setup_step2_desc">① 처음에는 아래 버튼으로 \'안드로이드 기기 정보\'를 열어 맨 아래 [빌드 번호]를 7번 눌러 개발자 옵션을 잠금 해제하세요.\n② 다시 버튼을 눌러 \'안드로이드 개발자 옵션 → 무선 디버깅 → 페어링 코드로 기기 페어링\'을 여세요.\n③ 포트가 자동 감지되면 6자리 코드를 입력해 [페어링 실행]을 누르세요.</string>
+    <string name="toast_tap_build_number">열린 화면 맨 아래 [빌드 번호]를 7번 누른 뒤 돌아와서 다시 눌러주세요!</string>
+    <string name="err_pairing_required_short">무선 디버깅 페어링이 필요합니다</string>
     <string name="hint_pair_port">페어링 포트 (자동 감지)</string>
     <string name="hint_pair_code">6자리 페어링 코드</string>
     <string name="mdns_waiting">mDNS 페어링 포트 자동 탐색 대기 중...</string>
